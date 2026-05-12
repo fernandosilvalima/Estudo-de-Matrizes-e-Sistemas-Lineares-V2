@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Simulador e Exercícios: Matrizes e Sistemas - Prof. Fernando S. Lima</title>
+    
+    <!-- Renderização Matemática e Gráfica -->
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+    
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background-color: #f0f2f5; margin: 0; padding: 0; display: flex; height: 100vh; overflow: hidden; }
+        
+        /* Layout de Duas Colunas */
+        .left-panel { width: 40%; padding: 30px; overflow-y: auto; background-color: #fff; border-right: 2px solid #ddd; box-shadow: 2px 0 10px rgba(0,0,0,0.05); }
+        .right-panel { width: 60%; padding: 30px; overflow-y: auto; background-color: #f4f7f6; }
+        
+        /* Estilização Geral */
+        h1, h2, h3 { color: #2c3e50; border-bottom: 2px solid #3498db; padding-bottom: 8px; }
+        .section { margin-bottom: 30px; padding: 20px; border: 1px solid #eee; border-radius: 8px; background: white; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+        .question { background: #fdf9f0; padding: 15px; border-left: 4px solid #f39c12; margin-bottom: 20px; border-radius: 4px; font-size: 0.95em; }
+        
+        /* Estilização Simulador */
+        .matrix-container { display: flex; justify-content: center; align-items: center; gap: 15px; flex-wrap: wrap; margin: 15px 0; }
+        .matrix-grid { display: inline-grid; grid-template-columns: repeat(2, 60px); gap: 5px; padding: 10px; border-left: 2px solid #333; border-right: 2px solid #333; border-radius: 10px; }
+        input[type="number"], input[type="text"] { width: 55px; padding: 5px; text-align: center; border: 1px solid #ccc; border-radius: 4px; }
+        button { background: #3498db; color: white; border: none; padding: 10px 18px; border-radius: 5px; cursor: pointer; font-weight: bold; transition: 0.3s; }
+        button:hover { background: #2980b9; }
+        .result-box { margin-top: 15px; padding: 15px; background: #eef2f7; border-left: 5px solid #3498db; min-height: 50px; font-size: 1.1em; }
+        
+        footer { margin-top: 40px; text-align: center; font-weight: bold; color: #7f8c8d; border-top: 1px solid #ddd; padding-top: 20px; }
+    </style>
+</head>
+<body>
+
+<!-- LADO ESQUERDO: QUESTÕES CONTEXTUALIZADAS -->
+<div class="left-panel">
+    <h1>Caderno de Questões</h1>
+    
+    <!-- Questões Anteriores Mantidas -->
+    <div class="question">
+        <h3>Q1. Produção Industrial</h3>
+        <p>Uma fábrica organiza sua produção em uma matriz \(A_{3 \times 2}\) com a lei \( a_{i,j} = 10i + 5j \). Determine a produção do elemento \(a_{3,2}\) (Armários na unidade Sul).</p>
+    </div>
+
+    <div class="question">
+        <h3>Q2. Reajuste de Custos</h3>
+        <p>Se a matriz \(A\) representa os custos atuais, utilize a operação de produto por número real (\(2 \cdot A\)) para calcular o impacto de uma inflação de 100% nos insumos.</p>
+    </div>
+
+    <div class="question">
+        <h3>Q3. Equilíbrio de Preços (2x2)</h3>
+        <p>Resolva o sistema: \(x + y = 5\) e \(x - y = 1\). Identifique visualmente o ponto de intersecção no gráfico do simulador.</p>
+    </div>
+
+    <div class="question">
+        <h3>Q4. Logística de Cargas (3x3)</h3>
+        <p>Encontre os pesos das caixas A, B e C que satisfaçam o sistema 3x3 pré-carregado no simulador (L1: 1, 1, 1 = 6; L2: 0, 2, 5 = -4; L3: 2, 5, -1 = 27).</p>
+    </div>
+
+    <!-- NOVAS QUESTÕES ADICIONADAS -->
+    <div class="question">
+        <h3>Q5. Nutrição Esportiva (Operações)</h3>
+        <p>Um atleta consome duas marcas de suplementos. A matriz \(A\) contém gramas de (Proteína, Carboidrato) por dose da Marca 1 e a matriz \(B\) da Marca 2. Use a <b>Soma (A + B)</b> no simulador para descobrir o total nutricional ingerido ao combinar uma dose de cada.</p>
+    </div>
+
+    <div class="question">
+        <h3>Q6. Grade Escolar (Lei de Formação)</h3>
+        <p>Uma escola cria um índice de desempenho \(d_{i,j}\) para uma matriz \(4 \times 4\) onde \(i\) é o aluno e \(j\) é o bimestre. A lei é \( d_{i,j} = i^2 + j \). Use o simulador para gerar a matriz e identifique o índice do 4º aluno no 3º bimestre.</p>
+    </div>
+
+    <div class="question">
+        <h3>Q7. Mistura de Combustíveis (2x2)</h3>
+        <p>Um posto mistura Gasolina (x) e Etanol (y) para obter 100 litros de mistura. Se a quantidade de gasolina deve ser o triplo da de etanol, temos: \(x + y = 100\) e \(x - 3y = 0\). Use o simulador 2x2 para achar as quantidades exatas.</p>
+    </div>
+
+    <div class="question">
+        <h3>Q8. Circuito Elétrico (3x3)</h3>
+        <p>Em um circuito complexo, as correntes \(i_1, i_2, i_3\) obedecem ao sistema: \(i_1 + 2i_2 + i_3 = 9\); \(3i_1 - i_2 - i_3 = 0\); \(2i_1 + i_2 - i_3 = 0\). Insira os dados no simulador 3x3 para determinar o valor de cada corrente.</p>
+    </div>
+
+    <footer>Desenvolvido por: Prof. Fernando S. Lima</footer>
+</div>
+
+<!-- LADO DIREITO: O SIMULADOR -->
+<div class="right-panel">
+    <h1>Simulador Matemático</h1>
+
+    <!-- 1. LEI DE FORMAÇÃO -->
+    <div class="section">
+        <h2>1. Lei de Formação \( a_{i,j} \)</h2>
+        Linhas (m): <input type="number" id="mLei" value="3"> 
+        Colunas (n): <input type="number" id="nLei" value="3"> 
+        Lei: \( a_{i,j} = \) <input type="text" id="regraLei" value="i**2 + j" style="width: 120px;">
+        <button onclick="gerarLei()">Gerar Matriz</button>
+        <div id="resLei" class="result-box"></div>
+    </div>
+
+    <!-- 2. OPERAÇÕES -->
+    <div class="section">
+        <h2>2. Operações com Matrizes (2x2)</h2>
+        <div class="matrix-container">
+            <div><strong>Matriz A</strong><br><div class="matrix-grid"><input type="number" id="a11" value="1"> <input type="number" id="a12" value="2"><input type="number" id="a21" value="3"> <input type="number" id="a22" value="4"></div></div>
+            <div><strong>Matriz B</strong><br><div class="matrix-grid"><input type="number" id="b11" value="5"> <input type="number" id="b12" value="6"><input type="number" id="b21" value="7"> <input type="number" id="b22" value="8"></div></div>
+        </div>
+        <div style="text-align: center; display: flex; justify-content: center; gap: 5px;">
+            <button onclick="calcOp('soma')">A + B</button>
+            <button onclick="calcOp('sub')">A - B</button>
+            <button onclick="calcOp('escalar')">2 · A</button>
+            <button onclick="calcOp('mult')">A × B</button>
+        </div>
+        <div id="resOp" class="result-box"></div>
+    </div>
+
+    <!-- 3. SISTEMAS -->
+    <div class="section">
+        <h2>3. Sistemas Lineares (Cramer)</h2>
+        <h3>Sistema 2x2</h3>
+        Eq 1: <input type="number" id="s2a" value="1">x + <input type="number" id="s2b" value="1">y = <input type="number" id="s2c" value="100"><br>
+        Eq 2: <input type="number" id="s2d" value="1">x - <input type="number" id="s2e" value="3">y = <input type="number" id="s2f" value="0"><br>
+        <button onclick="resolver2x2()">Resolver 2x2 e Plotar</button>
+        <div id="resS2" class="result-box"></div>
+        <div id="plot2x2" style="width:100%; height:250px;"></div>
+
+        <hr>
+
+        <h3>Sistema 3x3</h3>
+        L1: <input type="number" id="s3a1" value="1">x + <input type="number" id="s3b1" value="2">y + <input type="number" id="s3c1" value="1">z = <input type="number" id="s3d1" value="9"><br>
+        L2: <input type="number" id="s3a2" value="3">x - <input type="number" id="s3b2" value="1">y - <input type="number" id="s3c2" value="1">z = <input type="number" id="s3d2" value="0"><br>
+        L3: <input type="number" id="s3a3" value="2">x + <input type="number" id="s3b3" value="1">y - <input type="number" id="s3c3" value="1">z = <input type="number" id="s3d3" value="0"><br>
+        <button onclick="resolver3x3()">Resolver 3x3</button>
+        <div id="resS3" class="result-box"></div>
+    </div>
+</div>
+
+<script>
+    function refreshMath() { if (window.MathJax) MathJax.typeset(); }
+
+    function gerarLei() {
+        let m = +document.getElementById('mLei').value, n = +document.getElementById('nLei').value, regra = document.getElementById('regraLei').value;
+        let latex = "A = \\begin{pmatrix}";
+        try {
+            for(let i=1; i<=m; i++) {
+                let linha = [];
+                for(let j=1; j<=n; j++) { 
+                    let r = regra.replace(/i/g, i).replace(/j/g, j);
+                    linha.push(eval(r)); 
+                }
+                latex += linha.join(" & ") + (i === m ? "" : " \\\\ ");
+            }
+            latex += "\\end{pmatrix}";
+            document.getElementById('resLei').innerHTML = "\\[ " + latex + " \\]";
+        } catch(e) { document.getElementById('resLei').innerText = "Erro. Use sintaxe JS (ex: i**2 para i²)."; }
+        refreshMath();
+    }
+
+    function calcOp(tipo) {
+        let a = [[+document.getElementById('a11').value, +document.getElementById('a12').value], [+document.getElementById('a21').value, +document.getElementById('a22').value]];
+        let b = [[+document.getElementById('b11').value, +document.getElementById('b12').value], [+document.getElementById('b21').value, +document.getElementById('b22').value]];
+        let r = [[0,0],[0,0]], label = "";
+        if(tipo === 'soma') { r = a.map((l, i) => l.map((v, j) => v + b[i][j])); label = "A + B"; }
+        else if(tipo === 'sub') { r = a.map((l, i) => l.map((v, j) => v - b[i][j])); label = "A - B"; }
+        else if(tipo === 'escalar') { r = a.map(l => l.map(v => 2 * v)); label = "2 \\cdot A"; }
+        else if(tipo === 'mult') { 
+            r[0][0] = a[0][0]*b[0][0]+a[0][1]*b[1][0]; r[0][1] = a[0][0]*b[0][1]+a[0][1]*b[1][1];
+            r[1][0] = a[1][0]*b[0][0]+a[1][1]*b[1][0]; r[1][1] = a[1][0]*b[0][1]+a[1][1]*b[1][1];
+            label = "A \\times B";
+        }
+        document.getElementById('resOp').innerHTML = `\\[ ${label} = \\begin{pmatrix} ${r[0][0]} & ${r[0][1]} \\\\ ${r[1][0]} & ${r[1][1]} \\end{pmatrix} \\]`;
+        refreshMath();
+    }
+
+    function resolver2x2() {
+        let a = +document.getElementById('s2a').value, b = +document.getElementById('s2b').value, c = +document.getElementById('s2c').value;
+        let d = +document.getElementById('s2d').value, e = +document.getElementById('s2e').value, f = +document.getElementById('s2f').value;
+        let det = a*e - b*d;
+        if(det === 0) { document.getElementById('resS2').innerText = "D=0: Sem solução."; return; }
+        let x = (c*e - b*f)/det, y = (a*f - c*d)/det;
+        document.getElementById('resS2').innerHTML = `Solução: \\( S = \\{(${x.toFixed(2)}, ${y.toFixed(2)})\\} \\)`;
+        refreshMath();
+        Plotly.newPlot('plot2x2', [{x:[-10,110], y:[-10,110].map(v=>(c-a*v)/b), name:'Eq 1'}, {x:[-10,110], y:[-10,110].map(v=>(f-d*v)/e), name:'Eq 2'}]);
+    }
+
+    function resolver3x3() {
+        const g = (id) => +document.getElementById(id).value;
+        let m = [[g('s3a1'), g('s3b1'), g('s3c1')], [g('s3a2'), g('s3b2'), g('s3c2')], [g('s3a3'), g('s3b3'), g('s3c3')]];
+        let c = [g('s3d1'), g('s3d2'), g('s3d3')];
+        const det3 = (ma) => (ma[0][0]*ma[1][1]*ma[2][2]+ma[0][1]*ma[1][2]*ma[2][0]+ma[0][2]*ma[1][0]*ma[2][1])-(ma[0][2]*ma[1][1]*ma[2][0]+ma[0][0]*ma[1][2]*ma[2][1]+ma[0][1]*ma[1][0]*ma[2][2]);
+        const rep = (ma, ci, nv) => ma.map((row, i) => row.map((val, j) => j === ci ? nv[i] : val));
+        let D = det3(m);
+        if(D === 0) { document.getElementById('resS3').innerText = "D=0"; return; }
+        let x = det3(rep(m,0,c))/D, y = det3(rep(m,1,c))/D, z = det3(rep(m,2,c))/D;
+        document.getElementById('resS3').innerHTML = `Solução: \\( S = \\{(${x.toFixed(2)}, ${y.toFixed(2)}, ${z.toFixed(2)})\\} \\)`;
+        refreshMath();
+    }
+</script>
+
+</body>
+</html>
+    
+  </body>
+  
+</html>
